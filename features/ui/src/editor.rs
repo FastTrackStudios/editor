@@ -3226,9 +3226,16 @@ pub fn Editor(
             tabindex: "0",
             // The root is the scroll container: its height comes from
             // `--ed-scroll-height` (editor.css), and its position is polled.
+            // One handler: the virtualizer measures this scroll container, and
+            // the host's focus control (`focus_request`) holds the same node.
             onmounted: {
                 let vlines = vlines.clone();
-                move |e: Event<MountedData>| vlines.attach(e.data())
+                let mounted_root = mounted_root.clone();
+                move |e: Event<MountedData>| {
+                    let data = e.data();
+                    *mounted_root.borrow_mut() = Some(data.clone());
+                    vlines.attach(data);
+                }
             },
             // Native: Blitz routes key events to the focused node, so the
             // editor must hold focus to be typable. `autofocus` claims it
@@ -3240,7 +3247,6 @@ pub fn Editor(
             // the vdom poll and panics.)
             autofocus: "true",
             "inputmode": "{inputmode}",
-            onmounted: move |e: Event<MountedData>| *mounted_root.borrow_mut() = Some(e.data()),
             onkeydown: on_keydown,
             oncompositionupdate: move |e: Event<CompositionData>| {
                 on_ime(crate::native::ImeEvent::Preedit(e.data().data()));
