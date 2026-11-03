@@ -295,7 +295,7 @@
     top: 0;
     bottom: 0;
     width: 1.5px;
-    background: var(--ed-accent);
+    background: var(--ed-caret);
 }
 
 /* Native (Blitz) IME preedit: the text an input method is still
