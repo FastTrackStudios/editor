@@ -68,7 +68,6 @@ dependencies = [
 [[package]]
 name = "accesskit_xplat"
 version = "0.2.1"
-source = "git+https://github.com/FastTrackStudios/blitz?tag=fts-upstream-2026-11#c330545234ba0fdedf74403e7edf1602fbce389f"
 dependencies = [
  "accesskit",
  "accesskit_macos",
@@ -253,7 +252,7 @@ dependencies = [
  "anyrender",
  "bytemuck",
  "color",
- "debug_timer 0.1.3 (registry+https://github.com/rust-lang/crates.io-index)",
+ "debug_timer",
  "glifo",
  "kurbo 0.13.1",
  "peniko",
@@ -265,10 +264,9 @@ dependencies = [
 [[package]]
 name = "anyrender_vello_hybrid"
 version = "0.11.0"
-source = "git+https://github.com/FastTrackStudios/vendor?tag=v0.7.0#0384a293c33c7ef3c0ab8f5cd5d4ef256bc941b2"
 dependencies = [
  "anyrender",
- "debug_timer 0.1.3 (registry+https://github.com/rust-lang/crates.io-index)",
+ "debug_timer",
  "futures-channel",
  "glifo",
  "kurbo 0.13.1",
@@ -764,7 +762,6 @@ dependencies = [
 [[package]]
 name = "blitz-dom"
 version = "0.3.0-beta.4"
-source = "git+https://github.com/FastTrackStudios/blitz?tag=fts-upstream-2026-11#c330545234ba0fdedf74403e7edf1602fbce389f"
 dependencies = [
  "accesskit",
  "anyrender",
@@ -775,7 +772,7 @@ dependencies = [
  "color",
  "cssparser 0.38.0",
  "cursor-icon",
- "debug_timer 0.1.3 (git+https://github.com/FastTrackStudios/blitz?tag=fts-upstream-2026-11)",
+ "debug_timer",
  "euclid",
  "html-escape",
  "icu_casemap",
@@ -814,7 +811,6 @@ dependencies = [
 [[package]]
 name = "blitz-html"
 version = "0.3.0-beta.4"
-source = "git+https://github.com/FastTrackStudios/blitz?tag=fts-upstream-2026-11#c330545234ba0fdedf74403e7edf1602fbce389f"
 dependencies = [
  "blitz-dom",
  "blitz-traits",
@@ -825,7 +821,6 @@ dependencies = [
 [[package]]
 name = "blitz-net"
 version = "0.3.0-beta.4"
-source = "git+https://github.com/FastTrackStudios/blitz?tag=fts-upstream-2026-11#c330545234ba0fdedf74403e7edf1602fbce389f"
 dependencies = [
  "blitz-traits",
  "data-url",
@@ -837,7 +832,6 @@ dependencies = [
 [[package]]
 name = "blitz-paint"
 version = "0.3.0-beta.4"
-source = "git+https://github.com/FastTrackStudios/blitz?tag=fts-upstream-2026-11#c330545234ba0fdedf74403e7edf1602fbce389f"
 dependencies = [
  "anyrender",
  "anyrender_svg",
@@ -859,7 +853,6 @@ dependencies = [
 [[package]]
 name = "blitz-shell"
 version = "0.3.0-beta.4"
-source = "git+https://github.com/FastTrackStudios/blitz?tag=fts-upstream-2026-11#c330545234ba0fdedf74403e7edf1602fbce389f"
 dependencies = [
  "accesskit",
  "accesskit_xplat",
@@ -882,7 +875,6 @@ dependencies = [
 [[package]]
 name = "blitz-traits"
 version = "0.3.0-beta.4"
-source = "git+https://github.com/FastTrackStudios/blitz?tag=fts-upstream-2026-11#c330545234ba0fdedf74403e7edf1602fbce389f"
 dependencies = [
  "atomic_refcell",
  "bitflags 2.13.1",
@@ -1731,13 +1723,6 @@ dependencies = [
 [[package]]
 name = "debug_timer"
 version = "0.1.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "da220af51a1a335e9a930beaaef53d261e41ea9eecfb3d973a3ddae1a7284b9c"
-
-[[package]]
-name = "debug_timer"
-version = "0.1.3"
-source = "git+https://github.com/FastTrackStudios/blitz?tag=fts-upstream-2026-11#c330545234ba0fdedf74403e7edf1602fbce389f"
 
 [[package]]
 name = "deranged"
@@ -2145,7 +2130,6 @@ dependencies = [
 [[package]]
 name = "dioxus-native"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/FastTrackStudios/vendor?tag=v0.7.0#0384a293c33c7ef3c0ab8f5cd5d4ef256bc941b2"
 dependencies = [
  "android-activity",
  "anyrender",
@@ -2185,7 +2169,6 @@ dependencies = [
 [[package]]
 name = "dioxus-native-dom"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/FastTrackStudios/vendor?tag=v0.7.0#0384a293c33c7ef3c0ab8f5cd5d4ef256bc941b2"
 dependencies = [
  "blitz-dom",
  "blitz-traits",
@@ -2273,7 +2256,6 @@ dependencies = [
 [[package]]
 name = "dioxus-vdom"
 version = "0.8.0-alpha.3"
-source = "git+https://github.com/FastTrackStudios/vendor?tag=v0.7.0#0384a293c33c7ef3c0ab8f5cd5d4ef256bc941b2"
 dependencies = [
  "anyhow",
  "const_format",
@@ -2589,10 +2571,14 @@ dependencies = [
 name = "editor-view"
 version = "0.1.0"
 dependencies = [
+ "blitz-traits",
  "dioxus",
  "dioxus-test",
  "editor-state",
  "editor-vim",
+ "futures-channel",
+ "futures-util",
+ "png 0.17.16",
  "ropey",
  "serde",
  "serde_json",
@@ -6059,7 +6045,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "31c2ba47171f8376a1cd74f8d575f1d729c033fc007f59a9da3688c31187264b"
 dependencies = [
  "anyrender",
- "debug_timer 0.1.3 (registry+https://github.com/rust-lang/crates.io-index)",
+ "debug_timer",
  "pixels",
 ]
 
@@ -6506,7 +6492,6 @@ checksum = "20675572f6f24e9e76ef639bc5552774ed45f1c30e2951e1e99c59888861c539"
 [[package]]
 name = "raw-window-metal"
 version = "1.1.0"
-source = "git+https://github.com/FastTrackStudios/vendor?tag=v0.7.0#0384a293c33c7ef3c0ab8f5cd5d4ef256bc941b2"
 dependencies = [
  "objc2 0.6.5",
  "objc2-core-foundation",
@@ -7773,7 +7758,6 @@ dependencies = [
 [[package]]
 name = "stylo_taffy"
 version = "0.3.0-beta.4"
-source = "git+https://github.com/FastTrackStudios/blitz?tag=fts-upstream-2026-11#c330545234ba0fdedf74403e7edf1602fbce389f"
 dependencies = [
  "bitflags 2.13.1",
  "stylo",
@@ -10100,7 +10084,6 @@ dependencies = [
 [[package]]
 name = "wgpu-hal"
 version = "30.0.1"
-source = "git+https://github.com/FastTrackStudios/vendor?tag=v0.7.0#0384a293c33c7ef3c0ab8f5cd5d4ef256bc941b2"
 dependencies = [
  "android_system_properties",
  "arrayvec",
@@ -10677,7 +10660,6 @@ dependencies = [
 [[package]]
 name = "winit-uikit"
 version = "0.31.0-beta.4"
-source = "git+https://github.com/FastTrackStudios/vendor?tag=v0.7.0#0384a293c33c7ef3c0ab8f5cd5d4ef256bc941b2"
 dependencies = [
  "bitflags 2.13.1",
  "block2 0.6.2",
@@ -11248,3 +11230,555 @@ checksum = "27bc9d5b815bc103f142aa054f561d9187d191692ec7c2d1e2b4737f8dbd7296"
 dependencies = [
  "zune-core 0.5.3",
 ]
+
+[[patch.unused]]
+name = "frame"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "frame-architect"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "frame-cli"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "frame-desktop"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "frame-doc"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "frame-editor"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "frame-library-server"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "frame-mcp"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "frame-view"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "plugin-faces"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "xtask"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "anyrender_vello"
+version = "0.15.0"
+
+[[patch.unused]]
+name = "baseview"
+version = "0.3.3"
+
+[[patch.unused]]
+name = "branches"
+version = "0.4.6"
+
+[[patch.unused]]
+name = "facet-core"
+version = "0.50.0-rc.7"
+
+[[patch.unused]]
+name = "phon"
+version = "0.2.0-rc.7"
+
+[[patch.unused]]
+name = "phon-jit"
+version = "0.2.0-rc.7"
+
+[[patch.unused]]
+name = "styx-format"
+version = "5.0.0-rc.5"
+
+[[patch.unused]]
+name = "tao"
+version = "0.35.3"
+
+[[patch.unused]]
+name = "vox-phon"
+version = "0.10.0-rc.7"
+
+[[patch.unused]]
+name = "world-sys"
+version = "0.1.2"
+
+[[patch.unused]]
+name = "anyrender_vello"
+version = "0.15.0"
+
+[[patch.unused]]
+name = "architect"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-action-derive"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-commands"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-derive"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-devices"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-input"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-orgs"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-permissions"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-rpc-derive"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-shell"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-story-core"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-story-macros"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-story-runtime"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-ui"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-workspace"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-workspace-hack"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "crdt"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "crdt-derive"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "facet-core"
+version = "0.50.0-rc.7"
+
+[[patch.unused]]
+name = "phon"
+version = "0.2.0-rc.7"
+
+[[patch.unused]]
+name = "phon-jit"
+version = "0.2.0-rc.7"
+
+[[patch.unused]]
+name = "styx-format"
+version = "5.0.0-rc.5"
+
+[[patch.unused]]
+name = "tao"
+version = "0.35.3"
+
+[[patch.unused]]
+name = "vox-phon"
+version = "0.10.0-rc.7"
+
+[[patch.unused]]
+name = "architect"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-a2ui"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-action-derive"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-atom"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-attachments"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-auth"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-canvas"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-commands"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-control"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-derive"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-desktop"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-devices"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-extensions"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-files"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-form"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-guide"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-input"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-lab-clicker"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-lab-media"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-lab-ui"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-lab-web"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-launcher-core"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-launcher-providers"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-launcher-ui"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-mcp"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-mobile"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-orgs"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-permissions"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-permissions-proto"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-presence"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-rpc-derive"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-scripting"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-settings"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-settings-derive"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-shell"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-spaces"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-story-core"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-story-fuzz"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-story-macros"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-story-parity"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-story-runtime"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-story-shell"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-story-snapshots"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-telemetry"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-ui"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-ui-showcase"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-workspace"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "architect-workspace-hack"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "auth"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "auth-client"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "auth-db"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "auth-native-tests"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "auth-proto"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "auth-server"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "auth-ui"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "crdt"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "crdt-derive"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "crdt-derive-tests"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "crdt-seaorm"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "example-extension-counter"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "example-extension-host"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "example-greeter"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "example-scripting"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "mock-oauth"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "ui-snapshot"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "xtask"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "editor-keyflow"
+version = "0.0.1-alpha"
+
+[[patch.unused]]
+name = "engraver"
+version = "0.0.1-alpha"
+
+[[patch.unused]]
+name = "keyflow"
+version = "0.0.1-alpha"
+
+[[patch.unused]]
+name = "keyflow-annotate"
+version = "0.0.1-alpha"
+
+[[patch.unused]]
+name = "keyflow-cli"
+version = "0.0.1-alpha"
+
+[[patch.unused]]
+name = "keyflow-daw-analysis"
+version = "0.0.1-alpha"
+
+[[patch.unused]]
+name = "keyflow-lang"
+version = "0.0.1-alpha"
+
+[[patch.unused]]
+name = "keyflow-proto"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "keyflow-ui"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "tree-sitter-keyflow"
+version = "0.0.1-alpha"
+
+[[patch.unused]]
+name = "blitz"
+version = "0.3.0-beta.4"
+
+[[patch.unused]]
+name = "blitz-examples"
+version = "0.0.1"
+
+[[patch.unused]]
+name = "blitz-test-harness"
+version = "0.3.0-beta.4"
+
+[[patch.unused]]
+name = "blitz-tests"
+version = "0.3.0-beta.4"
+
+[[patch.unused]]
+name = "blitz-vibey-script"
+version = "0.3.0-beta.4"
+
+[[patch.unused]]
+name = "browser"
+version = "0.0.0"
+
+[[patch.unused]]
+name = "browser-persistence"
+version = "0.0.0"
+
+[[patch.unused]]
+name = "counter"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "dioxus-native"
+version = "0.7.0"
+
+[[patch.unused]]
+name = "rdme"
+version = "0.2.0"
+
+[[patch.unused]]
+name = "seven_guis"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "todomvc"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "transparent"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "wasm_hello"
+version = "0.0.0"
+
+[[patch.unused]]
+name = "wgpu_texture"
+version = "0.0.0"
+
+[[patch.unused]]
+name = "wpt"
+version = "0.1.0"
