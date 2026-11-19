@@ -1,5 +1,5 @@
 # editor — root workspace recipes. Run `just` (no args) for the menu.
-# Requires `just` — pre-installed in the nix shell.
+# Requires `just` — pre-installed in the devenv shell (`devenv shell`).
 
 # Default: list recipes
 default:

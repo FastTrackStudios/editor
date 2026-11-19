@@ -77,7 +77,7 @@ half of what an embedder actually imports.
 ## Build
 
 ```bash
-nix develop        # or direnv: `use flake`
+devenv shell       # or direnv: `use devenv` (the .envrc)
 just check
 just rust-test
 just ci
