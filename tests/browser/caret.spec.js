@@ -57,3 +57,17 @@ test("append at end of document lands the caret after the last character", async
   await page.keyboard.type("!");
   expect(await readHead(page)).toBe(6);
 });
+
+test("a caret moved from beside the editor leaves the keyboard there", async ({ page }) => {
+  await page.goto("/?seed=hello&novim=1&beside=1");
+  await editor(page).waitFor();
+  await page.locator("#beside").focus();
+  await page.keyboard.press("x");
+  await expect(page.locator("#dbg-head")).toHaveText("5");
+  await expect(page.locator("#beside")).toBeFocused();
+
+  // The editor, focused, has its caret where it was moved to.
+  await editor(page).focus();
+  await page.keyboard.type("!");
+  await expect(page.locator("#dbg-text")).toHaveText("hello!");
+});

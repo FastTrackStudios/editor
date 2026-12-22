@@ -4,7 +4,8 @@
 
 use dioxus::prelude::*;
 use editor::{
-    DecoratedRange, Editor, EditorState, Keymap, bracket_match, commands, editor_view, markdown,
+    DecoratedRange, Editor, EditorState, Keymap, Selection, bracket_match, commands, editor_view,
+    markdown,
 };
 
 #[cfg(not(target_arch = "wasm32"))]
@@ -663,6 +664,20 @@ fn App() -> Element {
             div { class: "split",
                 section { class: "editor-pane",
                     h2 { "Editor" }
+                    // `?beside=1`: a panel that takes keys and moves the
+                    // editor's caret, beside an editor that leaves it focus.
+                    if read_query_flag("beside") {
+                        div {
+                            id: "beside",
+                            tabindex: "0",
+                            onkeydown: move |_| {
+                                let mut state = state;
+                                let end = state.peek().doc.len();
+                                state.write().selection = Selection::caret(end);
+                            },
+                            "beside"
+                        }
+                    }
                     div { class: "editor-frame",
                         if read_query_flag("nodeco") {
                             Editor {
@@ -683,6 +698,7 @@ fn App() -> Element {
                                     demo_completion,
                                 ),
                                 on_transaction: on_tx,
+                                takes_focus: !read_query_flag("beside"),
                             }
                         }
                         editor::editor_view::palette::CommandPalette { state, palette }
