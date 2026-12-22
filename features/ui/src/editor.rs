@@ -352,6 +352,13 @@ pub fn Editor(
     /// (zero) does nothing.
     #[props(default)]
     focus_request: Option<Signal<u64>>,
+    /// Whether a selection the host moves brings keyboard focus with it
+    /// (web: a browser focuses the element its selection is put in).
+    /// `false`, for an editor beside something else that takes keys: an
+    /// editor without focus scrolls to the selection and leaves focus where
+    /// it is, and has its caret there once it is focused. Read at mount.
+    #[props(default = true)]
+    takes_focus: bool,
     /// The undo history, when the host keeps it: edits the host applies
     /// itself (an extension's command, [`crate::dispatch_with_history`])
     /// then undo in the same stack as the person's typing. Absent, the
@@ -1373,6 +1380,7 @@ pub fn Editor(
                             // browser silently parks the cursor
                             // somewhere unrelated, and the next
                             // keystroke goes to the wrong place.
+                            let unplaced = null;
                             function placeSelection(anchor, head) {{
                                 const tiles = el.querySelectorAll('[data-tile-pos]');
                                 const textRanges = [];
@@ -1443,7 +1451,13 @@ pub fn Editor(
                                 const [aNode, aOff] = resolve(anchor);
                                 const [hNode, hOff] = resolve(head);
                                 const sel = window.getSelection();
-                                if (sel) {{
+                                // The browser focuses what its selection
+                                // is put in: an editor told to leave focus
+                                // alone waits until it has it.
+                                const leave = !{takes_focus}
+                                    && !el.contains(document.activeElement);
+                                unplaced = leave ? [anchor, head] : null;
+                                if (sel && !leave) {{
                                     // setBaseAndExtent preserves
                                     // direction (anchor → head).
                                     // Range/addRange would always
@@ -1670,6 +1684,11 @@ pub fn Editor(
                             }});
                             el.addEventListener('keyup',   sendSel);
                             el.addEventListener('mouseup', sendSel);
+                            // The selection the host moved while focus was
+                            // elsewhere (`takes_focus`), before it's read back.
+                            el.addEventListener('focus', () => {{
+                                if (unplaced) placeSelection(...unplaced);
+                            }});
                             el.addEventListener('focus',   sendSel);
                             // Copy/cut: substitute the source
                             // markdown for the rendered DOM. The
