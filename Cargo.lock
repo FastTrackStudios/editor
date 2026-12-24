@@ -2602,8 +2602,10 @@ name = "editor-view"
 version = "0.1.0"
 dependencies = [
  "arborium-toml",
+ "blitz-dom",
  "blitz-traits",
  "dioxus",
+ "dioxus-native-dom",
  "dioxus-test",
  "editor-state",
  "editor-vim",

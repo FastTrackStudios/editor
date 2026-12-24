@@ -187,3 +187,7 @@ pub fn dispatch_with_history(
         cb.call(event);
     }
 }
+
+/// The word round a place in the text, as bytes of it: what a double press
+/// selects.
+pub type WordAt = fn(&str, usize) -> std::ops::Range<usize>;

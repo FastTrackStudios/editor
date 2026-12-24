@@ -14,6 +14,8 @@ pub mod hover;
 #[cfg(feature = "native")]
 pub mod native;
 pub mod palette;
+#[cfg(feature = "native")]
+mod pointer;
 pub mod tile;
 pub mod trigger;
 #[cfg(feature = "native")]
@@ -21,7 +23,7 @@ mod virtual_lines;
 
 pub use code::{CODE_EDITOR_CLASS, CodeEditor, TextEditor};
 pub use editor::{DecorationSource, Editor, coarse_pointer};
-pub use event::{TransactionEvent, dispatch_spec, dispatch_with_history};
+pub use event::{TransactionEvent, WordAt, dispatch_spec, dispatch_with_history};
 pub use hover::{HoverPopup, HoverTooltipView};
 pub use tile::render_dx::WidgetMounts;
 pub use trigger::{Candidate, CompletionKind, CompletionSource, CompletionState};
