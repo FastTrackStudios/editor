@@ -40,7 +40,12 @@ web = []
 # Native line virtualization polls the scroll position on a timer (Blitz
 # sends no scroll events). The timer is a thread feeding a channel, so it
 # runs on any executor (`virtual_lines::ticker`), not only under Tokio.
-native = ["dep:futures-channel", "dep:futures-util"]
+native = ["dep:futures-channel", "dep:futures-util", "dep:blitz-dom", "dep:dioxus-native-dom"]
+
+# Where in the text the mouse is: the window's own layout knows (`pointer`).
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+blitz-dom = { workspace = true, optional = true }
+dioxus-native-dom = { workspace = true, optional = true }
 
 # wasm-only: `performance.now()` for our perf spans (the std
 # `Instant::now` traps on wasm32-unknown-unknown).

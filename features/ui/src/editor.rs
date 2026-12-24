@@ -50,6 +50,9 @@ use editor_state::{
     TransactionSpec,
 };
 
+use crate::event::WordAt;
+#[cfg(feature = "native")]
+use crate::pointer::TextPointer;
 use crate::tile::build::build_tiles;
 // Only the web/desktop JS-patch effect serializes the tile tree this way;
 // native renders it as rsx via `tile::render_dx` instead.
@@ -359,6 +362,14 @@ pub fn Editor(
     /// it is, and has its caret there once it is focused. Read at mount.
     #[props(default = true)]
     takes_focus: bool,
+    /// The mouse in text drawn as it is written, no mark hidden or replaced
+    /// (native renderer): a press puts the caret at the character under it, a
+    /// drag selects, Shift and a press reach the selection there, and a
+    /// double press selects the word this finds. Absent, a press puts the
+    /// caret at the start of the run pressed. Read at mount. The web renderer's
+    /// text is the browser's, which does this itself.
+    #[props(default)]
+    text_mouse: Option<WordAt>,
     /// The undo history, when the host keeps it: edits the host applies
     /// itself (an extension's command, [`crate::dispatch_with_history`])
     /// then undo in the same stack as the person's typing. Absent, the
@@ -3282,6 +3293,16 @@ pub fn Editor(
             composition.set(out.composition);
         }
     };
+    // Presses and drags in the text, where a host asked for them.
+    #[cfg(feature = "native")]
+    let mouse = {
+        let root = mounted_root.clone();
+        use_hook(|| text_mouse.map(|word_at| TextPointer::new(state, on_transaction, word_at, root)))
+    };
+    #[cfg(feature = "native")]
+    let (down, moved, up, twice) = (mouse.clone(), mouse.clone(), mouse.clone(), mouse);
+    #[cfg(not(feature = "native"))]
+    let _ = text_mouse;
     // `inputmode` is what makes the FTS Blitz fork turn the platform IME
     // on when this div takes focus (it does so only for form inputs
     // otherwise); `none` keeps it off where nothing can be typed.
@@ -3320,6 +3341,18 @@ pub fn Editor(
             autofocus: "true",
             "inputmode": "{inputmode}",
             onkeydown: on_keydown,
+            onpointerdown: move |e: Event<PointerData>| {
+                if let Some(mouse) = &down { mouse.down(&e); }
+            },
+            onpointermove: move |e: Event<PointerData>| {
+                if let Some(mouse) = &moved { mouse.moved(&e); }
+            },
+            onpointerup: move |_| {
+                if let Some(mouse) = &up { mouse.up(); }
+            },
+            ondoubleclick: move |_| {
+                if let Some(mouse) = &twice { mouse.twice(); }
+            },
             oncompositionupdate: move |e: Event<CompositionData>| {
                 on_ime(crate::native::ImeEvent::Preedit(e.data().data()));
             },
