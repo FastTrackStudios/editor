@@ -857,6 +857,44 @@ pub fn Editor(
                                     dioxus.send({{ kind: 'sel', sel: press.sel }});
                                 }}, 0);
                             }}, true);
+                            // Two taps on a phone, in text without the focus.
+                            // The first brings the keyboard, which moves the
+                            // page, and Safari puts the second's press where
+                            // the finger was: on whatever is there now, a
+                            // button too, taking the focus away, and the word
+                            // is never selected. So it is selected here, and
+                            // that press, which no touch began, is let go.
+                            let touchedAt = -1e9;
+                            let twiceAt = -1e9;
+                            window.addEventListener('touchstart', () => {{
+                                touchedAt = performance.now();
+                                twiceAt = -1e9;
+                            }}, {{ capture: true, passive: true }});
+                            el.addEventListener('dblclick', evt => {{
+                                const now = performance.now();
+                                if (now - touchedAt > 1000) return;
+                                twiceAt = now;
+                                const s = window.getSelection();
+                                if (!s || !s.isCollapsed || !document.caretRangeFromPoint) return;
+                                const at = document.caretRangeFromPoint(evt.clientX, evt.clientY);
+                                if (!at || !el.contains(at.startContainer)) return;
+                                s.collapse(at.startContainer, at.startOffset);
+                                // A letter on first: at a word's start, back
+                                // a word would be the one before.
+                                s.modify('move', 'forward', 'character');
+                                s.modify('move', 'backward', 'word');
+                                s.modify('extend', 'forward', 'word');
+                                // It stands over the patch the focus brings.
+                                arriving = {{ at: now, sel: selOffsets() }};
+                                dioxus.send({{ kind: 'sel', sel: arriving.sel }});
+                            }});
+                            for (const kind of ['mousedown', 'mouseup', 'click']) {{
+                                window.addEventListener(kind, evt => {{
+                                    if (performance.now() - twiceAt > 1000 || el.contains(evt.target)) return;
+                                    evt.preventDefault();
+                                    evt.stopImmediatePropagation();
+                                }}, true);
+                            }}
                             function pressStands(sel, sameText) {{
                                 if (!arriving) return false;
                                 const {{ at, sel: pressed }} = arriving;
