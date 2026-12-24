@@ -1642,6 +1642,10 @@ pub fn Editor(
                                 window['__cm_pending_{id}'] = descsJson;
                                 applyPatch(descsJson);
                             }};
+                            // Which element it writes to: one left over
+                            // from an editor since taken off the page
+                            // isn't this one's.
+                            window['__cm_patch_{id}'].root = el;
                             // Replay anything the Dioxus effect
                             // stashed before the bridge attached.
                             const _pending = window['__cm_pending_{id}'];
@@ -3133,12 +3137,29 @@ pub fn Editor(
             let script = format!(
                 r"
                 (function() {{
-                    const payload = {patch_json_lit};
+                    let payload = {patch_json_lit};
+                    const fn = window['__cm_patch_{id}'];
+                    const attached = typeof fn === 'function'
+                        && (!fn.root || fn.root.isConnected);
+                    // Until the bridge attaches, the stash is all it
+                    // will be given: a patch that starts further down
+                    // keeps the lines the stash already has above it.
+                    const stashed = window['__cm_pending_{id}'];
+                    if (!attached && stashed != null) {{
+                        const next = JSON.parse(payload);
+                        const from = next.firstChanged || 0;
+                        const before = JSON.parse(stashed);
+                        if (from > 0 && !before.firstChanged) {{
+                            next.patches = (before.patches || [])
+                                .slice(0, from).concat(next.patches);
+                            next.firstChanged = 0;
+                            payload = JSON.stringify(next);
+                        }}
+                    }}
                     // Always stash the latest payload — the
                     // bridge consumes it on attach so we never
                     // race patches against in-flight retries.
                     window['__cm_pending_{id}'] = payload;
-                    const fn = window['__cm_patch_{id}'];
                     if (typeof fn === 'function') fn(payload);
                 }})();
                 "
