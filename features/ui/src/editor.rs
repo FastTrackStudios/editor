@@ -836,6 +836,51 @@ pub fn Editor(
                                 dioxus.send({{ kind: 'sel', sel: [a, b] }});
                             }}
 
+                            // A press that brings the focus says where the
+                            // caret goes. Focus renders the state again,
+                            // and that still has the selection from before
+                            // the press: placed, it would take the caret
+                            // off what was just pressed. So until the press
+                            // has been reported and come back, a patch that
+                            // changes no text leaves the selection alone.
+                            let arriving = null;
+                            el.addEventListener('mousedown', () => {{
+                                if (el.contains(document.activeElement)) return;
+                                unplaced = null;
+                                arriving = {{ at: performance.now(), sel: null }};
+                            }}, true);
+                            // A key says where the caret goes next, and what
+                            // it does may be back before it has bubbled.
+                            el.addEventListener('keydown', () => {{ arriving = null; }}, true);
+                            document.addEventListener('mouseup', () => {{
+                                const press = arriving;
+                                if (!press || press.sel) return;
+                                // After the browser's own answer to it.
+                                setTimeout(() => {{
+                                    const s = window.getSelection();
+                                    if (arriving !== press) return;
+                                    if (!s || !s.anchorNode || !el.contains(s.anchorNode)) {{
+                                        arriving = null;
+                                        return;
+                                    }}
+                                    press.sel = selOffsets();
+                                    press.at = performance.now();
+                                    dioxus.send({{ kind: 'sel', sel: press.sel }});
+                                }}, 0);
+                            }}, true);
+                            function pressStands(sel, sameText) {{
+                                if (!arriving) return false;
+                                const {{ at, sel: pressed }} = arriving;
+                                const wait = pressed ? 1000 : 10000;
+                                if (!sameText || performance.now() - at > wait
+                                    || (pressed && pressed[0] === sel.anchor
+                                        && pressed[1] === sel.head)) {{
+                                    arriving = null;
+                                    return false;
+                                }}
+                                return true;
+                            }}
+
                             // ── (dead) sync bracket helper ──
                             // Kept around for the perf-trace refactor
                             // — the sync path raced the patcher
@@ -1618,15 +1663,19 @@ pub fn Editor(
                                         return;
                                     }}
                                 }}
+                                const sameText = payload.doc === window['__cm_doc_{id}'];
                                 if (typeof payload.doc === 'string') {{
                                     window['__cm_doc_{id}'] = payload.doc;
                                 }}
+                                const stands = sel && pressStands(sel, sameText);
                                 mo.disconnect();
                                 el.dataset.writing = '1';
                                 el.dataset.muting = '1';
                                 try {{
                                     patchChildren(el, descs, firstChanged);
-                                    if (sel) placeSelection(sel.anchor, sel.head);
+                                    if (sel && !stands) {{
+                                        placeSelection(sel.anchor, sel.head);
+                                    }}
                                     // The authored edit has landed: its
                                     // selection is the DOM's again.
                                     authoredAt = 0;
